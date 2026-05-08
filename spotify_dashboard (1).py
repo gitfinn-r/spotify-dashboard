@@ -19,13 +19,12 @@ with st.sidebar:
     **1. Create a Spotify App:**
     - Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
     - Click "Create App"
-    - Set Redirect URI to: `http://127.0.0.1:8501/`
+    - Click "Settings"
+    - Add Redirect URI: `https://spotify-dashboard-zgathiyn6x6393nvet27rz.streamlit.app/`
     
     **2. Get your credentials:**
     - Copy Client ID and Client Secret
     - Paste them below
-    
-    **Note:** Use `http://127.0.0.1:8501/` (with the slash at the end)
     """)
     
     client_id = st.text_input("Client ID", type="password")
@@ -44,7 +43,7 @@ if client_id and client_secret:
         sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
             client_id=client_id,
             client_secret=client_secret,
-            redirect_uri="http://127.0.0.1:8501/",
+            redirect_uri="https://spotify-dashboard-zgathiyn6x6393nvet27rz.streamlit.app/",
             scope="user-top-read user-read-recently-played user-library-read"
         ))
         
